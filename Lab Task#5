@@ -1,0 +1,53 @@
+#include <iostream>
+using namespace std;
+
+class Queue {
+    int arr[6];
+    int front, rear;
+
+public:
+    Queue() {
+        front = 0;
+        rear = -1;
+    }
+
+    void enqueue(int value) {
+        if (rear == 5) {
+            cout << "Queue Overflow" << endl;
+        }
+        else {
+            rear++;
+            arr[rear] = value;
+        }
+    }
+
+    void dequeue() {
+        if (front > rear) {
+            cout << "Queue is Empty" << endl;
+        }
+        else {
+            cout << arr[front] << endl;
+            front++;
+        }
+    }
+
+    bool isEmpty() {
+        return front > rear;
+    }
+};
+
+int main() {
+    Queue q;
+
+    for (int i = 1; i <= 5; i++) {
+        q.enqueue(i * i);
+    }
+
+    q.enqueue(36);
+
+    while (!q.isEmpty()) {
+        q.dequeue();
+    }
+
+    return 0;
+}
